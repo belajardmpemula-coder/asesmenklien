@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakim Digima — Landing Page Readiness & Data Assessment Tool</title>
+  <meta name="description" content="Tools assessment data usaha sebelum pembuatan landing page oleh Hakim Digima. Hitung skor kesiapan konten, rekomendasi paket termasuk domain, unduh laporan PDF, dan kirim brief ke WhatsApp." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(37, 137, 255, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 137, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 137, 255, 0); }
+    }
+    .highlight-report {
+      animation: pulseHighlight 1.2s ease-out 2;
+      border-color: #2589FF !important;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #pdf-report-sheet, #pdf-report-sheet * {
+        visibility: visible;
+      }
+      #pdf-report-sheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-700 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#062452]/95 backdrop-blur border-b border-blue-900/80 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="https://buatweb.hakimdigima.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center select-none">
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">HAKIM</span>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#2589FF] ml-1.5">DIGIMA</span>
+        </a>
+        <span class="hidden sm:inline-block text-xs font-semibold text-sky-200 bg-blue-900/80 border border-blue-800 px-2.5 py-1 rounded-full">
+          Assessment Data Usaha
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-reset" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white bg-blue-900/70 hover:bg-blue-800 px-3 py-2 rounded-xl transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5"/></svg>
+          <span class="hidden sm:inline">Reset Form</span>
+        </button>
+        <button type="button" id="btn-download-pdf-top" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Intro Banner -->
+  <section class="bg-gradient-to-b from-blue-50/90 to-slate-50 pt-8 pb-6 border-b border-slate-200/70 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+            <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Landing Page Readiness & Data Assessment Tool</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Formulir Data Usaha & Kesiapan Landing Page
+          </h1>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-2xl">
+            Isi data di sebelah kiri lalu klik tombol <strong>Selesai & Proses Hasil Assessment</strong> untuk menampilkan hasil lengkap, skor kesiapan, rincian biaya (termasuk domain), serta menyimpan laporan <strong>PDF</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600 shrink-0 shadow-sm">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Layanan Konsultasi & Produksi</span>
+          </div>
+          <p class="mt-1">Senin – Sabtu • 09.00 – 17.00 WIB</p>
+          <p class="text-slate-500">Jabodetabek & Online Seluruh Indonesia</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Assessment Form -->
+      <form id="assessment-form" class="lg:col-span-7 space-y-6 no-print" novalidate>
+
+        <!-- BAGIAN A: DATA INTI USAHA & TARGET -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#062452] text-white font-extrabold text-sm flex items-center justify-center shrink-0">A</div>
+              <div>
+                <h2 class="font-extrabold text-lg text-slate-900">Data Inti Usaha & Target</h2>
+                <p class="text-xs text-slate-500">Informasi utama untuk merancang struktur halaman</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full">Wajib Diisi</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bizName" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Usaha / Brand <span class="text-rose-600">*</span></label>
+                <input type="text" id="bizName" placeholder="Contoh: Dapur Dimsum / BersihKilat Laundry" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+              <div>
+                <label for="bizCategory" class="block text-xs font-bold text-slate-700 mb-1.5">Kategori Usaha <span class="text-rose-600">*</span></label>
+                <select id="bizCategory" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="">-- Pilih Kategori --</option>
+                  <option value="Kuliner / F&B">Kuliner / F&B</option>
+                  <option value="Laundry & Kebersihan">Laundry & Kebersihan</option>
+                  <option value="Depot Air & Kebutuhan Harian">Depot Air & Kebutuhan Harian</option>
+                  <option value="Fashion & Produk Ritel">Fashion & Produk Ritel</option>
+                  <option value="Jasa & Layanan Profesional">Jasa & Layanan Profesional</option>
+                  <option value="Edukasi / Kursus / Digital">Edukasi / Kursus / Digital</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="picName" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Kontak / PIC <span class="text-rose-600">*</span></label>
+                <input type="text" id="picName" placeholder="Nama pemilik atau admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+              <div>
+                <label for="clientWa" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Usaha <span class="text-rose-600">*</span></label>
+                <input type="tel" id="clientWa" placeholder="Contoh: 0812-xxxx-xxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="targetArea" class="block text-xs font-bold text-slate-700 mb-1.5">Area Target Pembeli <span class="text-rose-600">*</span></label>
+                <select id="targetArea" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="">-- Pilih Area Target --</option>
+                  <option value="Lokal Sekitar Outlet / Kecamatan">Lokal Sekitar Outlet / Kecamatan</option>
+                  <option value="Jabodetabek">Jabodetabek</option>
+                  <option value="Nasional / Online Seluruh Indonesia">Nasional / Online Seluruh Indonesia</option>
+                </select>
+              </div>
+              <div>
+                <label for="mainGoal" class="block text-xs font-bold text-slate-700 mb-1.5">Tujuan Utama Halaman <span class="text-rose-600">*</span></label>
+                <select id="mainGoal" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="">-- Pilih Tujuan Utama --</option>
+                  <option value="Order Langsung via WhatsApp">Order Langsung via WhatsApp</option>
+                  <option value="Konsultasi / Booking Jadwal">Konsultasi / Booking Jadwal</option>
+                  <option value="Katalog Menu/Produk & Cek Estimasi Harga">Katalog Menu/Produk & Cek Estimasi Harga</option>
+                  <option value="Halaman Tujuan Iklan & Link Bio Sosmed">Halaman Tujuan Iklan & Link Bio Sosmed</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="ctaLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Teks Tombol Utama (CTA) yang Diinginkan</label>
+              <input type="text" id="ctaLabel" placeholder="Contoh: Pesan via WhatsApp, Jadwalkan Penjemputan, Konsultasi Gratis" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+            </div>
+
+            <div>
+              <label for="uspText" class="block text-xs font-bold text-slate-700 mb-1.5">Keunggulan Utama Usaha (USP) <span class="text-rose-600">*</span></label>
+              <textarea id="uspText" rows="2" placeholder="Contoh: 1 mesin 1 pelanggan, gratis antar-jemput radius 5 km, bahan halal & fresh setiap hari" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"></textarea>
+            </div>
+
+            <div>
+              <label for="offerList" class="block text-xs font-bold text-slate-700 mb-1.5">Daftar Produk / Paket / Harga Utama <span class="text-rose-600">*</span></label>
+              <textarea id="offerList" rows="3" placeholder="Tuliskan daftar menu/layanan beserta harganya (atau tulis 'Masih berupa draf / butuh dibantu susun')" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN B: KESIAPAN ASET & DOMAIN -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0">B</div>
+              <div>
+                <h2 class="font-extrabold text-lg text-slate-900">Kesiapan Aset & Nama Domain</h2>
+                <p class="text-xs text-slate-500">Semua paket Hakim Digima sudah termasuk nama domain</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-full">Inti Produksi</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="assetLogo" class="block text-xs font-bold text-slate-700 mb-1.5">Status Logo & Warna Brand</label>
+                <select id="assetLogo" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="Sudah ada logo & warna brand">Sudah ada logo & warna brand</option>
+                  <option value="Baru ada nama brand / tulisan saja">Baru ada nama brand / tulisan saja</option>
+                  <option value="Belum ada, butuh saran kombinasi warna">Belum ada, butuh saran kombinasi warna</option>
+                </select>
+              </div>
+              <div>
+                <label for="assetPhoto" class="block text-xs font-bold text-slate-700 mb-1.5">Status Foto Produk / Jasa</label>
+                <select id="assetPhoto" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="Foto asli produk/usaha sudah siap">Foto asli produk/usaha sudah siap</option>
+                  <option value="Ada sebagian foto, perlu dirapikan">Ada sebagian foto, perlu dirapikan</option>
+                  <option value="Belum ada foto siap pakai">Belum ada foto siap pakai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="assetCopy" class="block text-xs font-bold text-slate-700 mb-1.5">Status Naskah / Copywriting</label>
+                <select id="assetCopy" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="Teks promosi & deskripsi sudah siap">Teks promosi & deskripsi sudah siap</option>
+                  <option value="Baru poin-poin kasar saja">Baru poin-poin kasar saja</option>
+                  <option value="Belum ada, ingin tambah Copywriting Promo">Belum ada, ingin tambah Copywriting Promo</option>
+                </select>
+              </div>
+              <div>
+                <label for="domainStatus" class="block text-xs font-bold text-slate-700 mb-1.5">Status Nama Domain</label>
+                <select id="domainStatus" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="Sudah ada nama domain incaran (termasuk paket)">Sudah ada nama domain incaran (termasuk paket)</option>
+                  <option value="Minta dicarikan rekomendasi domain oleh Hakim Digima">Minta dicarikan rekomendasi domain oleh Hakim Digima</option>
+                  <option value="Sudah punya domain aktif sendiri">Sudah punya domain aktif sendiri</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="domainIdea" class="block text-xs font-bold text-slate-700 mb-1.5">Usulan Nama Domain</label>
+                <input type="text" id="domainIdea" placeholder="Contoh: bersihkilatlaundry.com / namausaha.id" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+              <div>
+                <label for="supportLinks" class="block text-xs font-bold text-slate-700 mb-1.5">Link Pendukung (Maps / IG / TikTok)</label>
+                <input type="text" id="supportLinks" placeholder="Contoh: @akunig atau link Google Maps outlet" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN C: FITUR HALAMAN, GAYA & KETENTUAN KHUSUS -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">C</div>
+              <div>
+                <h2 class="font-extrabold text-lg text-slate-900">Fitur, Gaya Tampilan & Paket</h2>
+                <p class="text-xs text-slate-500">Pilih paket untuk mengisi fitur otomatis (tetap bisa diedit manual)</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">Detail Opsional</span>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label for="selectedPackage" class="block text-xs font-bold text-slate-700 mb-1.5">Pilihan Paket Pembuatan Landing Page</label>
+              <select id="selectedPackage" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-bold text-slate-900 bg-blue-50/50 focus:outline-none focus:ring-2 focus:ring-blue-700">
+                <option value="550000" data-name="Paket Starter + Domain" selected>Paket Starter + Domain — Rp 550.000 (2–3 hari kerja)</option>
+                <option value="850000" data-name="Paket Bisnis / UMKM + Domain">Paket Bisnis / UMKM + Domain — Rp 850.000 (3–5 hari kerja)</option>
+                <option value="1150000" data-name="Paket Custom + Domain & Deploy">Paket Custom + Domain & Deploy — Rp 1.150.000 (4–7 hari kerja)</option>
+              </select>
+              <p id="package-feature-hint" class="text-[11px] text-blue-700 font-medium mt-1.5">
+                Fitur otomatis terisi sesuai paket terpilih. Anda tetap bisa mencentang atau menghapus centang fitur di bawah.
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="block text-xs font-bold text-slate-700">Fitur Interaktif & Bagian yang Dibutuhkan:</span>
+                <button type="button" id="btn-sync-pkg-features" class="text-[11px] font-bold text-blue-700 hover:text-blue-900 underline cursor-pointer">
+                  Sesuaikan Ulang dgn Paket
+                </button>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm" id="features-group">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Kalkulator Estimasi Biaya/Berat" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Kalkulator Estimasi Biaya / Berat</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Filter Kategori Menu / Produk" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Filter Kategori Menu / Produk</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Format Pesan WA Otomatis per Varian" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Pesan WA Otomatis per Paket/Varian</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Bagian Testimoni & FAQ" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Bagian Testimoni & Tanya Jawab (FAQ)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Lokasi Google Maps & Jam Buka" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Lokasi Google Maps & Jam Buka</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-blue-300">
+                  <input type="checkbox" name="features" value="Tata Letak / Fitur Kustom Khusus" class="feature-cb rounded text-blue-700 focus:ring-blue-700" />
+                  <span>Tata Letak / Fitur Kustom Khusus</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="toneStyle" class="block text-xs font-bold text-slate-700 mb-1.5">Gaya Bahasa & Visual</label>
+                <select id="toneStyle" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <option value="Ramah, Jelas & Persuasif (UMKM)">Ramah, Jelas & Persuasif (UMKM)</option>
+                  <option value="Profesional & Rapi (Jasa/Korporat)">Profesional & Rapi (Jasa/Korporat)</option>
+                  <option value="Santai, Hangat & Akrab">Santai, Hangat & Akrab</option>
+                </select>
+              </div>
+              <div>
+                <label for="refLink" class="block text-xs font-bold text-slate-700 mb-1.5">Referensi Warna / Contoh Website</label>
+                <input type="text" id="refLink" placeholder="Contoh: Nuansa biru bersih, atau contoh dimsum.hakimdigima.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700" />
+              </div>
+            </div>
+
+            <div>
+              <label for="specialNotes" class="block text-xs font-bold text-slate-700 mb-1.5">Ketentuan Penting yang Wajib Tampil</label>
+              <textarea id="specialNotes" rows="2" placeholder="Contoh: Minimal order 3 kg gratis ongkir, pembayaran bisa COD/QRIS, garansi cuci ulang" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700"></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <span class="block text-xs font-bold text-slate-700 mb-2">Tambahan Opsional:</span>
+              <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                  <span class="flex items-center gap-2 font-medium text-slate-700">
+                    <input type="checkbox" id="addonCopy" value="100000" class="rounded text-blue-700 focus:ring-blue-700" />
+                    <span>Copywriting Promo</span>
+                  </span>
+                  <span class="font-bold text-slate-900">+Rp 100.000</span>
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                  <span class="flex items-center gap-2 font-medium text-slate-700">
+                    <input type="checkbox" id="addonRev" value="50000" class="rounded text-blue-700 focus:ring-blue-700" />
+                    <span>Revisi Tambahan</span>
+                  </span>
+                  <span class="font-bold text-slate-900">+Rp 50.000</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOMBOL SELESAI MENGISI FORM -->
+        <div class="bg-gradient-to-r from-[#062452] to-blue-800 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="font-extrabold text-base">Sudah Selesai Mengisi Formulir?</h3>
+            <p class="text-xs text-sky-200 mt-0.5">Klik tombol di samping untuk memproses & melihat hasil lengkap di panel sebelah kanan.</p>
+          </div>
+          <button type="button" id="btn-finish-assessment" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>
+            <span>Selesai & Proses Hasil</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Right Column: Live Assessment Output & Invoice/PDF Sheet -->
+      <div id="right-result-column" class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+
+        <!-- Status Banner when Selesai clicked -->
+        <div id="finish-banner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl px-4 py-3 text-xs font-semibold flex items-center justify-between gap-2 no-print">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>
+            <span>Hasil assessment berhasil diproses! Silakan unduh PDF atau kirim ke WhatsApp.</span>
+          </div>
+        </div>
+
+        <!-- Printable / Exportable PDF Report & Invoice Card -->
+        <div id="pdf-report-sheet" class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-lg transition-all">
+          <!-- Report Header -->
+          <div class="flex items-start justify-between gap-3 pb-4 mb-5 border-b-2 border-[#062452]">
+            <div>
+              <div class="inline-flex items-center select-none">
+                <span class="font-extrabold text-lg tracking-tight text-[#062452]">HAKIM</span>
+                <span class="font-extrabold text-lg tracking-tight text-[#2589FF] ml-1">DIGIMA</span>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-500">Invoice Estimasi & Assessment Landing Page</p>
+            </div>
+            <div class="text-right text-[11px] text-slate-500">
+              <span class="font-bold text-slate-700 block">hakimdigima.com</span>
+              <span id="report-date">Tanggal: -</span>
+            </div>
+          </div>
+
+          <!-- Readiness Score Box -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/90 mb-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Skor Kesiapan Materi</span>
+              <span id="readiness-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Perlu Lengkapi Data</span>
+            </div>
+            <div class="flex items-end gap-3 mb-2">
+              <span id="readiness-score" class="text-3xl font-extrabold text-[#062452]">0%</span>
+              <span class="text-xs text-slate-500 pb-1">kelengkapan data inti & aset</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="readiness-bar" class="h-full bg-blue-700 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Package & Estimate Invoice Summary -->
+          <div class="bg-[#062452] text-white rounded-2xl p-4 mb-5">
+            <div class="flex items-center justify-between text-[11px] text-sky-200 mb-1">
+              <span>Paket Terpilih</span>
+              <span class="bg-white/15 text-amber-300 font-bold px-2 py-0.5 rounded">Include Domain</span>
+            </div>
+            <div id="out-package-name" class="font-extrabold text-base text-white">Paket Starter + Domain</div>
+            <div class="mt-2 pt-2 border-t border-white/15 text-xs space-y-1 text-sky-100">
+              <div class="flex justify-between">
+                <span>Harga Paket Dasar</span>
+                <span id="out-base-price" class="font-semibold">Rp 550.000</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Tambahan Opsional</span>
+                <span id="out-addons-price" class="font-semibold">Rp 0</span>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between mt-2.5 pt-2.5 border-t border-white/15">
+              <span class="text-xs text-slate-300">Estimasi Total</span>
+              <span id="out-total-price" class="text-xl font-extrabold text-amber-300">Rp 550.000</span>
+            </div>
+            <p id="out-addons-note" class="text-[11px] text-sky-200 mt-1">Tanpa tambahan opsional • Estimasi 2–3 hari kerja</p>
+          </div>
+
+          <!-- Structured Brief Preview -->
+          <div class="space-y-3 text-xs">
+            <h3 class="font-extrabold text-slate-900 uppercase tracking-wider text-[11px]">Ringkasan Data Usaha</h3>
+
+            <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden">
+              <div class="p-3 bg-white flex justify-between gap-3">
+                <span class="text-slate-500 shrink-0">Nama Usaha</span>
+                <span id="sum-bizName" class="font-bold text-slate-900 text-right">-</span>
+              </div>
+              <div class="p-3 bg-slate-50/60 flex justify-between gap-3">
+                <span class="text-slate-500 shrink-0">Kategori & Area</span>
+                <span id="sum-catArea" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="p-3 bg-white flex justify-between gap-3">
+                <span class="text-slate-500 shrink-0">PIC / WhatsApp</span>
+                <span id="sum-picWa" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="p-3 bg-slate-50/60 flex justify-between gap-3">
+                <span class="text-slate-500 shrink-0">Tujuan Halaman</span>
+                <span id="sum-goal" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="p-3 bg-white flex justify-between gap-3">
+                <span class="text-slate-500 shrink-0">Domain</span>
+                <span id="sum-domain" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="p-3 bg-slate-50/60">
+                <span class="text-slate-500 block mb-1">Keunggulan (USP) & Penawaran</span>
+                <p id="sum-uspOffer" class="font-medium text-slate-800 leading-relaxed">-</p>
+              </div>
+              <div class="p-3 bg-white">
+                <span class="text-slate-500 block mb-1">Kesiapan Aset & Fitur</span>
+                <p id="sum-assetsFeatures" class="font-medium text-slate-800 leading-relaxed">-</p>
+              </div>
+              <div class="p-3 bg-slate-50/60">
+                <span class="text-slate-500 block mb-1">Gaya & Ketentuan Khusus</span>
+                <p id="sum-notes" class="font-medium text-slate-800 leading-relaxed">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Missing Checklist -->
+          <div id="missing-box" class="mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs">
+            <span class="font-bold text-amber-900 block mb-1">Catatan Kelengkapan Data:</span>
+            <ul id="missing-list" class="list-disc list-inside text-amber-800 space-y-0.5"></ul>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+            <span>Hakim Digima • WhatsApp: +62 819-1920-6123</span>
+            <span>Senin – Sabtu, 09.00 – 17.00 WIB</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3 no-print">
+          <button type="button" id="btn-save-pdf" class="w-full inline-flex items-center justify-center gap-2 bg-[#062452] hover:bg-blue-800 text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span id="pdf-btn-label">Simpan Hasil Assessment (PDF)</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btn-copy-brief" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition cursor-pointer">
+              <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copy-label">Salin Brief</span>
+            </button>
+
+            <a id="btn-send-wa" href="https://wa.me/6281919206123" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Kirim ke WA</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // Set Tanggal Hari Ini
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('report-date').textContent = 'Tanggal: ' + formattedDate;
+
+      // Elemen Form
+      const form = document.getElementById('assessment-form');
+      const fields = {
+        bizName: document.getElementById('bizName'),
+        bizCategory: document.getElementById('bizCategory'),
+        picName: document.getElementById('picName'),
+        clientWa: document.getElementById('clientWa'),
+        targetArea: document.getElementById('targetArea'),
+        mainGoal: document.getElementById('mainGoal'),
+        ctaLabel: document.getElementById('ctaLabel'),
+        uspText: document.getElementById('uspText'),
+        offerList: document.getElementById('offerList'),
+        assetLogo: document.getElementById('assetLogo'),
+        assetPhoto: document.getElementById('assetPhoto'),
+        assetCopy: document.getElementById('assetCopy'),
+        domainStatus: document.getElementById('domainStatus'),
+        domainIdea: document.getElementById('domainIdea'),
+        supportLinks: document.getElementById('supportLinks'),
+        toneStyle: document.getElementById('toneStyle'),
+        refLink: document.getElementById('refLink'),
+        specialNotes: document.getElementById('specialNotes'),
+        selectedPackage: document.getElementById('selectedPackage'),
+        addonCopy: document.getElementById('addonCopy'),
+        addonRev: document.getElementById('addonRev')
+      };
+
+      const featureCheckboxes = Array.from(document.querySelectorAll('.feature-cb'));
+
+      // Fitur bawaan per paket (tetap bisa diedit manual)
+      const packageDefaultFeatures = {
+        '550000': [
+          'Format Pesan WA Otomatis per Varian',
+          'Bagian Testimoni & FAQ'
+        ],
+        '850000': [
+          'Kalkulator Estimasi Biaya/Berat',
+          'Filter Kategori Menu / Produk',
+          'Format Pesan WA Otomatis per Varian',
+          'Bagian Testimoni & FAQ',
+          'Lokasi Google Maps & Jam Buka'
+        ],
+        '1150000': [
+          'Kalkulator Estimasi Biaya/Berat',
+          'Filter Kategori Menu / Produk',
+          'Format Pesan WA Otomatis per Varian',
+          'Bagian Testimoni & FAQ',
+          'Lokasi Google Maps & Jam Buka',
+          'Tata Letak / Fitur Kustom Khusus'
+        ]
+      };
+
+      function applyFeaturesForPackage(pkgValue) {
+        const defaults = packageDefaultFeatures[pkgValue] || packageDefaultFeatures['550000'];
+        featureCheckboxes.forEach(function(cb) {
+          cb.checked = defaults.indexOf(cb.value) !== -1;
+        });
+      }
+
+      let currentBriefText = '';
+
+      function formatRupiah(angka) {
+        return 'Rp ' + angka.toLocaleString('id-ID');
+      }
+
+      function getSelectedFeatures() {
+        return featureCheckboxes.filter(function(cb) { return cb.checked; }).map(function(cb) { return cb.value; });
+      }
+
+      function updateAssessment() {
+        const missing = [];
+        let points = 0;
+        const maxPoints = 100;
+
+        // Evaluasi Data Inti (70 poin)
+        if (fields.bizName.value.trim()) points += 10;
+        else missing.push('Nama usaha / brand belum diisi');
+
+        if (fields.bizCategory.value) points += 8;
+        else missing.push('Kategori usaha belum dipilih');
+
+        if (fields.picName.value.trim() && fields.clientWa.value.trim()) points += 10;
+        else missing.push('Nama PIC dan nomor WhatsApp usaha perlu dilengkapi');
+
+        if (fields.targetArea.value) points += 7;
+        else missing.push('Area target pembeli belum dipilih');
+
+        if (fields.mainGoal.value) points += 10;
+        else missing.push('Tujuan utama landing page belum dipilih');
+
+        if (fields.uspText.value.trim()) points += 12;
+        else missing.push('Keunggulan utama (USP) usaha belum diisi');
+
+        if (fields.offerList.value.trim()) points += 13;
+        else missing.push('Daftar produk/paket dan harga belum diisi');
+
+        // Evaluasi Kesiapan Aset & Domain (30 poin)
+        if (fields.assetLogo.value.indexOf('Sudah') === 0) points += 8;
+        else if (fields.assetLogo.value.indexOf('Baru') === 0) points += 5;
+        else points += 3;
+
+        if (fields.assetPhoto.value.indexOf('Foto asli') === 0) points += 8;
+        else if (fields.assetPhoto.value.indexOf('Ada sebagian') === 0) points += 5;
+        else {
+          points += 2;
+          missing.push('Siapkan foto produk/jasa asli agar halaman lebih meyakinkan');
+        }
+
+        if (fields.assetCopy.value.indexOf('Teks promosi') === 0) points += 7;
+        else if (fields.assetCopy.value.indexOf('Baru poin') === 0) points += 4;
+        else points += 3;
+
+        if (fields.domainIdea.value.trim() || fields.domainStatus.value.indexOf('Sudah punya') === 0) points += 7;
+        else points += 4;
+
+        const score = Math.min(maxPoints, Math.round(points));
+
+        // Update Skor UI
+        document.getElementById('readiness-score').textContent = score + '%';
+        const bar = document.getElementById('readiness-bar');
+        const badge = document.getElementById('readiness-badge');
+        bar.style.width = score + '%';
+
+        if (score >= 80) {
+          bar.className = 'h-full bg-emerald-600 rounded-full transition-all duration-300';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = 'Sangat Siap Produksi';
+        } else if (score >= 50) {
+          bar.className = 'h-full bg-blue-700 rounded-full transition-all duration-300';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800';
+          badge.textContent = 'Cukup Siap';
+        } else {
+          bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          badge.textContent = 'Perlu Lengkapi Data';
+        }
+
+        // Paket & Estimasi Biaya
+        const pkgValue = fields.selectedPackage.value;
+        const pkgPrice = parseInt(pkgValue, 10) || 550000;
+        const selectedOpt = fields.selectedPackage.options[fields.selectedPackage.selectedIndex];
+        const pkgName = selectedOpt ? (selectedOpt.getAttribute('data-name') || 'Paket Starter + Domain') : 'Paket Starter + Domain';
+
+        let pkgEta = 'Estimasi 2–3 hari kerja';
+        if (pkgPrice === 850000) pkgEta = 'Estimasi 3–5 hari kerja';
+        if (pkgPrice === 1150000) pkgEta = 'Estimasi 4–7 hari kerja';
+
+        const addons = [];
+        let addonsPrice = 0;
+        if (fields.addonCopy.checked) {
+          addonsPrice += 100000;
+          addons.push('Copywriting Promo (+Rp 100.000)');
+        }
+        if (fields.addonRev.checked) {
+          addonsPrice += 50000;
+          addons.push('Revisi Tambahan (+Rp 50.000)');
+        }
+
+        const totalPrice = pkgPrice + addonsPrice;
+
+        document.getElementById('out-package-name').textContent = pkgName;
+        document.getElementById('out-base-price').textContent = formatRupiah(pkgPrice);
+        document.getElementById('out-addons-price').textContent = formatRupiah(addonsPrice);
+        document.getElementById('out-total-price').textContent = formatRupiah(totalPrice);
+        document.getElementById('out-addons-note').textContent =
+          (addons.length > 0 ? 'Tambahan: ' + addons.join(', ') : 'Tanpa tambahan opsional') + ' • ' + pkgEta;
+
+        // Update Ringkasan Invoice / Laporan
+        const bizNameVal = fields.bizName.value.trim() || 'Belum diisi';
+        const catAreaVal = [fields.bizCategory.value || 'Kategori belum dipilih', fields.targetArea.value || 'Area belum dipilih'].join(' • ');
+        const picWaVal = [fields.picName.value.trim() || '-', fields.clientWa.value.trim() || '-'].join(' / ');
+        const goalVal = (fields.mainGoal.value || 'Belum dipilih') + (fields.ctaLabel.value.trim() ? ' (CTA: "' + fields.ctaLabel.value.trim() + '")' : '');
+        const domainVal = fields.domainStatus.value + (fields.domainIdea.value.trim() ? ' — Usulan: ' + fields.domainIdea.value.trim() : '');
+
+        const uspVal = fields.uspText.value.trim() || '-';
+        const offerVal = fields.offerList.value.trim() || '-';
+        const featureNamesList = getSelectedFeatures();
+        const featureNames = featureNamesList.length > 0 ? featureNamesList.join(', ') : 'Tidak ada fitur tambahan dipilih';
+
+        document.getElementById('sum-bizName').textContent = bizNameVal;
+        document.getElementById('sum-catArea').textContent = catAreaVal;
+        document.getElementById('sum-picWa').textContent = picWaVal;
+        document.getElementById('sum-goal').textContent = goalVal;
+        document.getElementById('sum-domain').textContent = domainVal;
+        document.getElementById('sum-uspOffer').textContent = 'USP: ' + uspVal + ' | Penawaran: ' + offerVal;
+        document.getElementById('sum-assetsFeatures').textContent =
+          'Logo: ' + fields.assetLogo.value + '; Foto: ' + fields.assetPhoto.value + '; Copy: ' + fields.assetCopy.value + '. Fitur: ' + featureNames + '.';
+        document.getElementById('sum-notes').textContent =
+          'Gaya: ' + fields.toneStyle.value + '.' +
+          (fields.refLink.value.trim() ? ' Referensi: ' + fields.refLink.value.trim() + '.' : '') +
+          (fields.supportLinks.value.trim() ? ' Link: ' + fields.supportLinks.value.trim() + '.' : '') +
+          (fields.specialNotes.value.trim() ? ' Ketentuan: ' + fields.specialNotes.value.trim() + '.' : '');
+
+        // Checklist Missing
+        const missingBox = document.getElementById('missing-box');
+        if (missing.length === 0) {
+          missingBox.className = 'mt-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs';
+          missingBox.innerHTML = '<span class="font-bold text-emerald-900">Data inti sudah lengkap!</span> <span class="text-emerald-800">Siap dilanjutkan ke tahap diskusi domain & produksi landing page.</span>';
+        } else {
+          missingBox.className = 'mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs';
+          missingBox.innerHTML = '<span class="font-bold text-amber-900 block mb-1">Catatan Kelengkapan Data:</span><ul id="missing-list" class="list-disc list-inside text-amber-800 space-y-0.5"></ul>';
+          const ul = document.getElementById('missing-list');
+          missing.forEach(function(item) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            ul.appendChild(li);
+          });
+        }
+
+        // Susun Teks Brief untuk Salin & WhatsApp
+        const briefLines = [
+          '*INVOICE & ASSESSMENT LANDING PAGE — HAKIM DIGIMA*',
+          'Tanggal: ' + formattedDate,
+          'Skor Kesiapan Data: *' + score + '%* (' + badge.textContent + ')',
+          '',
+          '*1. Profil Usaha*',
+          '- Nama Usaha: ' + bizNameVal,
+          '- Kategori & Area: ' + catAreaVal,
+          '- PIC / WhatsApp: ' + picWaVal,
+          '- Tujuan Halaman: ' + goalVal,
+          '',
+          '*2. Penawaran & Keunggulan*',
+          '- Keunggulan (USP): ' + uspVal,
+          '- Produk/Paket/Harga: ' + offerVal,
+          '',
+          '*3. Aset & Domain*',
+          '- Domain: ' + domainVal,
+          '- Logo/Warna: ' + fields.assetLogo.value,
+          '- Foto Produk: ' + fields.assetPhoto.value,
+          '- Naskah/Copy: ' + fields.assetCopy.value
+        ];
+
+        if (fields.supportLinks.value.trim()) {
+          briefLines.push('- Link Pendukung: ' + fields.supportLinks.value.trim());
+        }
+
+        briefLines.push('');
+        briefLines.push('*4. Fitur & Preferensi*');
+        briefLines.push('- Fitur: ' + featureNames);
+        briefLines.push('- Gaya Tampilan: ' + fields.toneStyle.value);
+
+        if (fields.refLink.value.trim()) {
+          briefLines.push('- Referensi: ' + fields.refLink.value.trim());
+        }
+        if (fields.specialNotes.value.trim()) {
+          briefLines.push('- Ketentuan Khusus: ' + fields.specialNotes.value.trim());
+        }
+
+        briefLines.push('');
+        briefLines.push('*5. Rincian Paket & Estimasi Biaya*');
+        briefLines.push('- Paket: *' + pkgName + '* (' + formatRupiah(pkgPrice) + ' — Sudah Termasuk Domain)');
+        briefLines.push('- Tambahan: ' + (addons.length > 0 ? addons.join(', ') : 'Tidak ada (' + formatRupiah(0) + ')'));
+        briefLines.push('- Estimasi Total: *' + formatRupiah(totalPrice) + '*');
+
+        currentBriefText = briefLines.join('\n');
+
+        const waBtn = document.getElementById('btn-send-wa');
+        waBtn.href = 'https://wa.me/6281919206123?text=' + encodeURIComponent(currentBriefText);
+      }
+
+      // Event Listeners Input & Change (Live update tetap jalan)
+      form.addEventListener('input', updateAssessment);
+      form.addEventListener('change', function(e) {
+        if (e.target && e.target.id === 'selectedPackage') {
+          applyFeaturesForPackage(e.target.value);
+        }
+        if (e.target && e.target.id === 'assetCopy' && e.target.value.indexOf('Copywriting Promo') !== -1) {
+          fields.addonCopy.checked = true;
+        }
+        updateAssessment();
+      });
+
+      // Tombol Selesai & Proses Hasil
+      document.getElementById('btn-finish-assessment').addEventListener('click', function() {
+        updateAssessment();
+        const finishBanner = document.getElementById('finish-banner');
+        const reportSheet = document.getElementById('pdf-report-sheet');
+        const rightCol = document.getElementById('right-result-column');
+
+        finishBanner.classList.remove('hidden');
+        reportSheet.classList.remove('highlight-report');
+        void reportSheet.offsetWidth; // trigger reflow
+        reportSheet.classList.add('highlight-report');
+
+        rightCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Tombol Sinkron Ulang Fitur Sesuai Paket
+      document.getElementById('btn-sync-pkg-features').addEventListener('click', function() {
+        applyFeaturesForPackage(fields.selectedPackage.value);
+        updateAssessment();
+      });
+
+      // Tombol Salin Brief
+      document.getElementById('btn-copy-brief').addEventListener('click', function() {
+        updateAssessment();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentBriefText).then(function() {
+            const label = document.getElementById('copy-label');
+            label.textContent = 'Tersalin!';
+            setTimeout(function() {
+              label.textContent = 'Salin Brief';
+            }, 2000);
+          }).catch(function() {
+            fallbackCopyText(currentBriefText);
+          });
+        } else {
+          fallbackCopyText(currentBriefText);
+        }
+      });
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          const label = document.getElementById('copy-label');
+          label.textContent = 'Tersalin!';
+          setTimeout(function() {
+            label.textContent = 'Salin Brief';
+          }, 2000);
+        } catch (err) {
+          alert('Gagal menyalin otomatis. Silakan klik tombol Kirim ke WA.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Fungsi Simpan / Unduh PDF Native Vector (jsPDF + AutoTable) Format Dokumen Word Profesional
+      // Dijamin 100% terisi data, tajam, tidak terpotong, dan tidak pernah kosong
+      function downloadAssessmentPDF() {
+        updateAssessment();
+
+        const rawName = fields.bizName.value.trim() || 'UMKM';
+        const safeName = rawName.replace(/[^a-zA-Z0-9-_ ]/g, '').trim().replace(/\s+/g, '-') || 'UMKM';
+        const filename = 'Dokumen-Assessment-' + safeName + '.pdf';
+
+        const btnLabel = document.getElementById('pdf-btn-label');
+        const originalText = btnLabel.textContent;
+        btnLabel.textContent = 'Membuat PDF...';
+
+        try {
+          const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+          if (!jsPDFConstructor) {
+            throw new Error('Library jsPDF belum termuat');
+          }
+
+          const doc = new jsPDFConstructor({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4'
+          });
+
+          // Ambil seluruh data terbaru dari form & hasil assessment
+          const scoreText = document.getElementById('readiness-score').textContent;
+          const badgeText = document.getElementById('readiness-badge').textContent;
+          const pkgName = document.getElementById('out-package-name').textContent;
+          const basePriceText = document.getElementById('out-base-price').textContent;
+          const addonsPriceText = document.getElementById('out-addons-price').textContent;
+          const totalPriceText = document.getElementById('out-total-price').textContent;
+          const addonsNoteText = document.getElementById('out-addons-note').textContent;
+
+          const bizNameVal = fields.bizName.value.trim() || 'Belum diisi';
+          const bizCatVal = fields.bizCategory.value || 'Belum dipilih';
+          const targetAreaVal = fields.targetArea.value || 'Belum dipilih';
+          const picNameVal = fields.picName.value.trim() || '-';
+          const clientWaVal = fields.clientWa.value.trim() || '-';
+          const mainGoalVal = fields.mainGoal.value || 'Belum dipilih';
+          const ctaLabelVal = fields.ctaLabel.value.trim() || 'Sesuai standar paket';
+          const uspVal = fields.uspText.value.trim() || '-';
+          const offerVal = fields.offerList.value.trim() || '-';
+
+          const domainStatusVal = fields.domainStatus.value;
+          const domainIdeaVal = fields.domainIdea.value.trim() || 'Belum ditentukan / minta rekomendasi';
+          const supportLinksVal = fields.supportLinks.value.trim() || '-';
+
+          const featureNamesList = getSelectedFeatures();
+          const featureNames = featureNamesList.length > 0 ? featureNamesList.join(', ') : 'Standar sesuai paket terpilih';
+          const toneStyleVal = fields.toneStyle.value;
+          const refLinkVal = fields.refLink.value.trim() || '-';
+          const specialNotesVal = fields.specialNotes.value.trim() || '-';
+
+          const missingItems = Array.from(document.querySelectorAll('#missing-list li')).map(function(li) {
+            return '- ' + li.textContent;
+          });
+
+          const docNo = 'HD/LP-' + today.getFullYear() + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
+
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const marginX = 16;
+          const contentWidth = pageWidth - (marginX * 2);
+          let y = 16;
+
+          // 1. KOP SURAT RESMI
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(18);
+          doc.setTextColor(6, 36, 82); // #062452
+          doc.text('HAKIM', marginX, y);
+          const hakimWidth = doc.getTextWidth('HAKIM ');
+          doc.setTextColor(37, 137, 255); // #2589FF
+          doc.text('DIGIMA', marginX + hakimWidth, y);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.5);
+          doc.setTextColor(6, 36, 82);
+          doc.text('DOKUMEN ASSESSMENT & PENAWARAN', pageWidth - marginX, y - 1, { align: 'right' });
+
+          y += 5;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text('Jasa Pembuatan Web Landing Page UMKM & Digital Marketing', marginX, y);
+          doc.text('No. Ref: ' + docNo, pageWidth - marginX, y, { align: 'right' });
+
+          y += 4.5;
+          doc.text('Website: hakimdigima.com  |  WhatsApp: +62 819-1920-6123', marginX, y);
+          doc.text('Tanggal: ' + formattedDate, pageWidth - marginX, y, { align: 'right' });
+
+          y += 4;
+          doc.setDrawColor(6, 36, 82);
+          doc.setLineWidth(0.8);
+          doc.line(marginX, y, pageWidth - marginX, y);
+          doc.setLineWidth(0.25);
+          doc.line(marginX, y + 1.2, pageWidth - marginX, y + 1.2);
+
+          // 2. JUDUL DOKUMEN
+          y += 9;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11.5);
+          doc.setTextColor(15, 23, 42);
+          doc.text('FORMULIR BRIEF DATA USAHA & ESTIMASI BIAYA LANDING PAGE', pageWidth / 2, y, { align: 'center' });
+
+          y += 5;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9);
+          doc.setTextColor(51, 65, 85);
+          doc.text('Skor Kesiapan Materi: ' + scoreText + ' (' + badgeText + ')', pageWidth / 2, y, { align: 'center' });
+
+          y += 6;
+
+          // Helper membuat sub-judul bagian bergaya Word
+          function drawSectionHeader(title) {
+            if (y > 265) {
+              doc.addPage();
+              y = 18;
+            }
+            doc.setFillColor(241, 245, 249);
+            doc.rect(marginX, y, contentWidth, 6.5, 'F');
+            doc.setFillColor(6, 36, 82);
+            doc.rect(marginX, y, 1.5, 6.5, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.5);
+            doc.setTextColor(6, 36, 82);
+            doc.text(title, marginX + 4, y + 4.5);
+            y += 8;
+          }
+
+          const commonTableStyles = {
+            theme: 'grid',
+            margin: { left: marginX, right: marginX },
+            styles: {
+              font: 'helvetica',
+              fontSize: 8.8,
+              cellPadding: 2.6,
+              textColor: [30, 41, 59],
+              lineColor: [203, 213, 225],
+              lineWidth: 0.25,
+              valign: 'top'
+            },
+            columnStyles: {
+              0: { cellWidth: 56, fontStyle: 'bold', fillColor: [248, 250, 252], textColor: [15, 23, 42] },
+              1: { cellWidth: contentWidth - 56 }
+            }
+          };
+
+          // BAGIAN I: IDENTITAS & TARGET USAHA
+          drawSectionHeader('I. IDENTITAS & TARGET USAHA');
+          doc.autoTable(Object.assign({}, commonTableStyles, {
+            startY: y,
+            body: [
+              ['Nama Usaha / Brand', bizNameVal],
+              ['Kategori Usaha', bizCatVal],
+              ['Nama Kontak (PIC) & WA', picNameVal + ' (' + clientWaVal + ')'],
+              ['Area Target Pembeli', targetAreaVal],
+              ['Tujuan Utama & Tombol CTA', mainGoalVal + ' — CTA: "' + ctaLabelVal + '"']
+            ]
+          }));
+          y = doc.lastAutoTable.finalY + 5;
+
+          // BAGIAN II: KEUNGGULAN PRODUK & PENAWARAN
+          drawSectionHeader('II. KEUNGGULAN PRODUK (USP) & DAFTAR PENAWARAN');
+          doc.autoTable(Object.assign({}, commonTableStyles, {
+            startY: y,
+            body: [
+              ['Keunggulan Utama (USP)', uspVal],
+              ['Daftar Produk / Paket / Harga', offerVal]
+            ]
+          }));
+          y = doc.lastAutoTable.finalY + 5;
+
+          // BAGIAN III: KESIAPAN ASET, DOMAIN & SPESIFIKASI HALAMAN
+          drawSectionHeader('III. KESIAPAN ASET, DOMAIN & SPESIFIKASI HALAMAN');
+          doc.autoTable(Object.assign({}, commonTableStyles, {
+            startY: y,
+            body: [
+              ['Status & Usulan Domain', domainStatusVal + ' | Usulan: ' + domainIdeaVal],
+              ['Kesiapan Materi', 'Logo: ' + fields.assetLogo.value + '\nFoto: ' + fields.assetPhoto.value + '\nNaskah: ' + fields.assetCopy.value],
+              ['Fitur Interaktif Halaman', featureNames],
+              ['Gaya Visual & Referensi', toneStyleVal + ' | Ref: ' + refLinkVal + ' | Sosmed/Maps: ' + supportLinksVal],
+              ['Ketentuan Khusus Wajib', specialNotesVal]
+            ]
+          }));
+          y = doc.lastAutoTable.finalY + 5;
+
+          // BAGIAN IV: RINCIAN PAKET & ESTIMASI INVESTASI
+          drawSectionHeader('IV. RINCIAN PAKET & ESTIMASI INVESTASI');
+          doc.autoTable({
+            theme: 'grid',
+            startY: y,
+            margin: { left: marginX, right: marginX },
+            head: [['Deskripsi Layanan', 'Biaya']],
+            body: [
+              [pkgName + ' (Sudah Termasuk Domain)\n' + addonsNoteText, basePriceText],
+              ['Layanan Tambahan Opsional', addonsPriceText],
+              ['TOTAL ESTIMASI BIAYA', totalPriceText]
+            ],
+            headStyles: {
+              fillColor: [6, 36, 82],
+              textColor: [255, 255, 255],
+              fontStyle: 'bold',
+              fontSize: 9,
+              cellPadding: 2.8
+            },
+            styles: {
+              font: 'helvetica',
+              fontSize: 8.8,
+              cellPadding: 2.6,
+              textColor: [30, 41, 59],
+              lineColor: [203, 213, 225],
+              lineWidth: 0.25
+            },
+            columnStyles: {
+              0: { cellWidth: contentWidth - 42 },
+              1: { cellWidth: 42, halign: 'right', fontStyle: 'bold' }
+            },
+            didParseCell: function(data) {
+              if (data.section === 'body' && data.row.index === 2) {
+                data.cell.styles.fillColor = [239, 246, 255];
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = [6, 36, 82];
+                data.cell.styles.fontSize = 9.5;
+              }
+            }
+          });
+          y = doc.lastAutoTable.finalY + 5;
+
+          // CATATAN TINDAK LANJUT
+          const catatanText = missingItems.length === 0
+            ? 'Seluruh data inti sudah lengkap dan siap dilanjutkan ke tahap produksi landing page.'
+            : missingItems.join('\n');
+
+          doc.autoTable({
+            theme: 'grid',
+            startY: y,
+            margin: { left: marginX, right: marginX },
+            body: [[
+              'Catatan Tindak Lanjut:\n' + catatanText
+            ]],
+            styles: {
+              font: 'helvetica',
+              fontSize: 8.3,
+              cellPadding: 3,
+              fillColor: missingItems.length === 0 ? [236, 253, 245] : [255, 251, 235],
+              textColor: missingItems.length === 0 ? [6, 95, 70] : [146, 64, 14],
+              lineColor: [203, 213, 225],
+              lineWidth: 0.25
+            }
+          });
+          y = doc.lastAutoTable.finalY + 8;
+
+          // BLOK PENGESAHAN GAYA DOKUMEN RESMI
+          if (y > 262) {
+            doc.addPage();
+            y = 20;
+          }
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.5);
+          doc.setTextColor(51, 65, 85);
+          doc.text('Jam Operasional Layanan:', marginX, y);
+          doc.text('Hormat Kami,', pageWidth - marginX - 24, y, { align: 'center' });
+
+          y += 4;
+          doc.setFont('helvetica', 'normal');
+          doc.text('Senin - Sabtu, Pukul 09.00 - 17.00 WIB', marginX, y);
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(6, 36, 82);
+          doc.text('Tim Hakim Digima', pageWidth - marginX - 24, y, { align: 'center' });
+
+          y += 4;
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(100, 116, 139);
+          doc.text('Dokumen dibuat melalui Tools Assessment Hakim Digima.', marginX, y);
+
+          y += 9;
+          doc.setDrawColor(148, 163, 184);
+          doc.line(pageWidth - marginX - 46, y, pageWidth - marginX - 2, y);
+          doc.setFontSize(8);
+          doc.text('hakimdigima.com', pageWidth - marginX - 24, y + 3.5, { align: 'center' });
+
+          // Simpan file PDF
+          doc.save(filename);
+
+          btnLabel.textContent = 'PDF Tersimpan!';
+          setTimeout(function() {
+            btnLabel.textContent = originalText;
+          }, 2200);
+        } catch (err) {
+          console.error('PDF generation error:', err);
+          btnLabel.textContent = originalText;
+          window.print();
+        }
+      }
+
+      document.getElementById('btn-save-pdf').addEventListener('click', downloadAssessmentPDF);
+      document.getElementById('btn-download-pdf-top').addEventListener('click', downloadAssessmentPDF);
+
+      // Tombol Reset
+      document.getElementById('btn-reset').addEventListener('click', function() {
+        if (confirm('Reset semua isian formulir assessment?')) {
+          form.reset();
+          fields.selectedPackage.value = '550000';
+          applyFeaturesForPackage('550000');
+          document.getElementById('finish-banner').classList.add('hidden');
+          updateAssessment();
+        }
+      });
+
+      // Inisialisasi Awal
+      applyFeaturesForPackage(fields.selectedPackage.value);
+      updateAssessment();
+    })();
+  </script>
+</body>
+</html>
